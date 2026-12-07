@@ -21,11 +21,12 @@ def convert_currency():
     return jsonify({"error": "No valid number found"}), 400
 
   usd_amount = float(match.group(1).replace(",", ""))
+  target_currency = "INR";
 
   # Fetch live USD exchange rate
-  response = requests.get("https://er-api.com").json()
-  rate = response["rates"][TARGET_CURRENCY]
-
+  url = f"https://api.frankfurter.dev/v2/rate/USD/{target_currency}";
+  response = requests.get(url).json();
+  rate = response['rate'];
   converted_amount = round(usd_amount * rate, 2)
   result_text = f"₹{converted_amount:,.2f}"  # Change symbol if changing currency
 
@@ -37,7 +38,6 @@ def convert_currency():
       "converted": result_text,
       "status": "Copied to clipboard",
   })
-
 
 if __name__ == "__main__":
   app.run(port=5000)
