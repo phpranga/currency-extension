@@ -7,9 +7,6 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)  # Allows the Chrome extension to talk to this local server
 
-TARGET_CURRENCY = "INR"  # Change to EUR, GBP, JPY, etc.
-
-
 @app.route("/convert", methods=["POST"])
 def convert_currency():
   data = request.json
