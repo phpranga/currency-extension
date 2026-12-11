@@ -1,2 +1,2 @@
 pyperclip
-request
+requests
