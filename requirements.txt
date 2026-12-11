@@ -1,2 +1,4 @@
-pyperclip
+Flask
+flask-cors
 requests
+pyperclip
