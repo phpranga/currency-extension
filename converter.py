@@ -1,6 +1,6 @@
 import re
 import os
-import pyperclip
+#import pyperclip
 import requests
 from flask import Flask, jsonify, request
 from flask_cors import CORS
@@ -34,7 +34,8 @@ def convert_currency():
   result_text = f"₹{converted_amount:,.2f}"  # Change symbol if changing currency
 
   # Copy directly to clipboard
-  pyperclip.copy(result_text)
+  # pyperclip.copy(result_text)
+  #return jsonify({"result": result_text})
 
   return jsonify({
       "original": usd_amount,

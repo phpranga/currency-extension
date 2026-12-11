@@ -9,7 +9,7 @@ chrome.runtime.onInstalled.addListener(() => {
 // Listen for clicks on the right-click menu
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId === "convertUSD" && info.selectionText) {
-    fetch("http://127.0.0.1:5000/convert", {
+    fetch("https://currency-extension-1.onrender.com/convert", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: info.selectionText })
