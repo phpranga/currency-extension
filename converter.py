@@ -1,4 +1,5 @@
 import re
+import os
 import pyperclip
 import requests
 from flask import Flask, jsonify, request
@@ -7,6 +8,10 @@ from flask_cors import CORS
 
 app = Flask(__name__)
 CORS(app)  # Allows the Chrome extension to talk to this local server
+
+@app.route("/")
+def health_check():
+    return "Service is running", 200
 
 @app.route("/convert", methods=["POST"])
 def convert_currency():
@@ -38,4 +43,6 @@ def convert_currency():
   })
 
 if __name__ == "__main__":
-  app.run(port=10000)
+  port = int(os.environ.get("PORT", 10000))
+  app.run(host="0.0.0.0", port=port)
+  #app.run(port=10000)
