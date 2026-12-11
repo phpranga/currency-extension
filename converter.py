@@ -4,6 +4,7 @@ import requests
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
+
 app = Flask(__name__)
 CORS(app)  # Allows the Chrome extension to talk to this local server
 
@@ -37,4 +38,4 @@ def convert_currency():
   })
 
 if __name__ == "__main__":
-  app.run(port=5000)
+  app.run(port=10000)
